@@ -1,0 +1,331 @@
+:root {
+    --primary: #5d0101;
+    --accent: #8a0202;
+    --accent-hover: #b30000;
+    --dark: #222222;
+    --light: #f5f6fa;
+    --white: #ffffff;
+    --border: #eeeeee;
+    --text-muted: #636e72;
+    --shadow: rgba(0,0,0,0.08);
+    --star-color: #f1c40f;
+}
+
+body.dark-theme {
+    --primary: #ff4757;
+    --accent: #ff6b81; 
+    --accent-hover: #ff7f50;
+    --dark: #f1f2f6;
+    --light: #1e272e;
+    --white: #2f3542;
+    --border: #57606f;
+    --text-muted: #a4b0be;
+    --shadow: rgba(0,0,0,0.5);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('food-pattern.png');
+    background-size: 400px;
+    background-repeat: repeat;
+    opacity: 0.08;
+    z-index: -1;
+    pointer-events: none;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--light);
+    color: var(--dark);
+    line-height: 1.6;
+    transition: background-color 0.4s ease, color 0.4s ease; 
+    overflow-x: hidden; 
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.navbar {
+    background: var(--white);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 15px var(--shadow);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: background-color 0.4s ease;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-search-input {
+    width: 100%;
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    background: var(--light);
+    color: var(--dark);
+    outline: none;
+    transition: 0.3s;
+}
+
+.nav-search-input:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px rgba(93, 1, 1, 0.1);
+}
+
+.fade {
+    animation-name: slideFade;
+    animation-duration: 1.5s;
+}
+
+@keyframes slideFade {
+    from {opacity: .4} 
+    to {opacity: 1}
+}
+
+.dot.active {
+    background-color: white !important;
+}
+
+.recipe-section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 2.2rem;
+    color: var(--dark);
+}
+
+.underline {
+    height: 4px;
+    width: 60px;
+    background: var(--primary);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+.recipe-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.4s;
+    border: 1px solid var(--border);
+}
+
+.recipe-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px var(--shadow);
+}
+
+.recipe-img {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+}
+
+.recipe-content {
+    padding: 25px;
+}
+
+.recipe-content .tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.recipe-content h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.recipe-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+.recipe-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.btn-view {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.btn-view:hover {
+    color: var(--accent-hover);
+}
+
+.rating-system {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    font-size: 2.5rem;
+}
+
+.rating-system .star {
+    cursor: pointer;
+    color: var(--border);
+    transition: 0.2s ease;
+    padding: 0 5px;
+}
+
+.rating-system .star:hover,
+.rating-system .star:hover ~ .star,
+.rating-system .star.active,
+.rating-system .star.active ~ .star {
+    color: var(--star-color);
+}
+
+.comments-container {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 2px solid var(--border);
+}
+
+.comment-box {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 10px var(--shadow);
+    display: flex;
+    gap: 15px;
+}
+
+.comment-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary);
+    flex-shrink: 0;
+}
+
+.comment-content {
+    flex-grow: 1;
+}
+
+.comment-author {
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.comment-date {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.comment-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.form-box {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--shadow);
+    border: 1px solid var(--border);
+}
+
+input, select, textarea {
+    background: var(--light) !important;
+    color: var(--dark) !important;
+    border: 1px solid var(--border) !important;
+    font-family: 'Poppins', sans-serif;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px rgba(93, 1, 1, 0.1);
+}
+
+.btn-main {
+    background: var(--primary);
+    color: #ffffff !important;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+    text-align: center;
+    display: inline-block;
+}
+
+.btn-main:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.main-footer {
+    background: #111111;
+    color: #ffffff;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 60px;
+}
