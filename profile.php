@@ -318,4 +318,6 @@ include 'header.php';
 
     </main>
 
+    <script src="profile.js?v=5.0"></script>
+
 <?php include 'footer.php'; ?>

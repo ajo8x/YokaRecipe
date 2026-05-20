@@ -36,7 +36,7 @@ if ($recent_result && $recent_result->num_rows > 0) {
 include 'header.php'; 
 ?>
 
-<section class="hero-slideshow" style="margin-top: 80px; position: relative; height: 550px; overflow: hidden; background: #000;">
+<section class="hero-slideshow">
     <?php if(count($slideshow_recipes) > 0): ?>
         <?php foreach ($slideshow_recipes as $index => $r): 
             $img = !empty($r['IMAGE_URL']) ? htmlspecialchars($r['IMAGE_URL']) : 'https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=1600';
@@ -44,13 +44,13 @@ include 'header.php';
             $clean_instructions = str_replace('||', ' ', $r['INSTRUCTIONS']);
             $preview_text = !empty($clean_instructions) ? substr(htmlspecialchars($clean_instructions), 0, 120) . '...' : 'Click to view full recipe details.';
         ?>
-            <div class="hero-slide fade" style="display: <?php echo $index === 0 ? 'block' : 'none'; ?>; height: 100%;">
-                <div style="background-image: url('<?php echo $img; ?>') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; height: 100%; position: relative;">
-                    <div style="background: linear-gradient(to right, rgba(0,0,0,0.8), transparent); position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center;">
-                        <div class="container" style="color: white; max-width: 600px;">
-                            <span style="background: var(--primary); padding: 5px 15px; border-radius: 50px; font-weight: bold; font-size: 0.8rem; text-transform: uppercase;">⭐ Top Rated #<?php echo $index + 1; ?></span>
-                            <h2 style="font-size: 3.5rem; margin: 15px 0; line-height: 1.1;"><?php echo htmlspecialchars($r['TITLE']); ?></h2>
-                            <p style="font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9;"><?php echo $preview_text; ?></p>
+            <div class="hero-slide fade" style="display: <?php echo $index === 0 ? 'block' : 'none'; ?>;">
+                <div class="hero-slide-bg" style="background-image: url('<?php echo $img; ?>');">
+                    <div class="hero-slide-overlay">
+                        <div class="container hero-slide-content">
+                            <span class="hero-slide-badge">⭐ Top Rated #<?php echo $index + 1; ?></span>
+                            <h2 class="hero-slide-title"><?php echo htmlspecialchars($r['TITLE']); ?></h2>
+                            <p class="hero-slide-preview"><?php echo $preview_text; ?></p>
                             <a href="recipe.php?id=<?php echo $r['RECIPE_ID']; ?>" class="btn-main" style="padding: 15px 35px; text-decoration: none;">View Recipe</a>
                         </div>
                     </div>
@@ -58,12 +58,12 @@ include 'header.php';
             </div>
         <?php endforeach; ?>
 
-        <a class="prev" onclick="changeSlide(-1)" style="position: absolute; top: 50%; left: 20px; color: white; font-size: 2rem; cursor: pointer; user-select: none; z-index: 10;">&#10094;</a>
-        <a class="next" onclick="changeSlide(1)" style="position: absolute; top: 50%; right: 20px; color: white; font-size: 2rem; cursor: pointer; user-select: none; z-index: 10;">&#10095;</a>
+        <a class="hero-nav prev" onclick="changeSlide(-1)">&#10094;</a>
+        <a class="hero-nav next" onclick="changeSlide(1)">&#10095;</a>
 
-        <div style="position: absolute; bottom: 20px; width: 100%; text-align: center; z-index: 10;">
+        <div class="hero-dots">
             <?php for($i=0; $i < count($slideshow_recipes); $i++): ?>
-                <span class="dot" onclick="setSlide(<?php echo $i+1; ?>)" style="height: 12px; width: 12px; margin: 0 5px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer; transition: 0.3s;"></span>
+                <span class="dot" onclick="setSlide(<?php echo $i+1; ?>#)"></span>
             <?php endfor; ?>
         </div>
     <?php else: ?>

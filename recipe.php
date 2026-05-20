@@ -66,18 +66,9 @@ $instructions_array = array_filter(array_map('trim', $instructions_array));
 include 'header.php'; 
 ?>
 
-    <style>
-        .step-container { margin-bottom: 30px; display: flex; align-items: flex-start; }
-        .step-number { background: var(--dark); color: var(--light); width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: bold; flex-shrink: 0; margin-right: 18px; margin-top: 2px; }
-        .step-text { color: var(--dark); font-size: 1.1rem; line-height: 1.8; }
-        .ingredient-item { padding: 12px 0; border-bottom: 1px dashed var(--border); display: flex; align-items: center; font-size: 1.05rem; color: var(--dark); }
-        .ingredient-item::before { content: "•"; color: var(--primary); font-size: 1.5rem; margin-right: 10px; line-height: 0; }
-        .comment-stars { color: var(--star-color); font-size: 1rem; margin-top: 5px; text-shadow: 0 0 2px rgba(0,0,0,0.1); }
-    </style>
-
-    <header style="background-image: url('<?php echo $image; ?>') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; height: 450px; position: relative; margin-top: 80px;">
-        <div style="background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.85)); position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: flex-end; padding-bottom: 50px;">
-            <div class="container" style="color: white; position: relative;">
+    <header class="recipe-header" style="background-image: url('<?php echo $image; ?>');">
+        <div class="recipe-header-overlay">
+            <div class="container recipe-header-content">
                 <div style="display: flex; gap: 10px; margin-bottom: 15px;">
                     <span class="tag" style="background: var(--primary); color: white; padding: 6px 18px; border-radius: 50px; font-weight: bold; font-size: 0.85rem; text-transform: uppercase;">
                         <?php echo str_replace('_', ' ', $category); ?>
@@ -86,27 +77,27 @@ include 'header.php';
                         📍 <?php echo $country; ?>
                     </span>
                 </div>
-                <h1 style="font-size: 3.5rem; margin-bottom: 15px; line-height: 1.1;"><?php echo $title; ?></h1>
-                <div style="display: flex; gap: 20px; font-size: 1.05rem; align-items: center; flex-wrap: wrap;">
+                <h1 class="recipe-header-title"><?php echo $title; ?></h1>
+                <div class="recipe-header-info">
                     <span>👨‍🍳 By <strong><?php echo $author_name; ?></strong></span>
                     <span>⏱ <?php echo $prep_time; ?> mins</span>
                     <?php if ($average_rating): ?>
-                    <span style="color: #f1c40f;">⭐ <?php echo $average_rating; ?> (<?php echo $reviews_count; ?> Reviews)</span>
+                    <span class="recipe-rating-star">⭐ <?php echo $average_rating; ?> (<?php echo $reviews_count; ?> Reviews)</span>
                     <?php else: ?>
-                        <span style="color: #f1c40f; opacity: 0.8;">⭐ No reviews yet</span>
+                        <span class="recipe-rating-empty">⭐ No reviews yet</span>
                     <?php endif; ?>
                     
                     <?php if(isset($_SESSION['user_id']) && !$is_author): ?>
-                        <button onclick="openReportModal(<?php echo $requested_id; ?>)" style="background: transparent; border: none; color: #ff7675; cursor: pointer; font-size: 0.95rem; margin-left: 10px; font-weight: 600; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);">🚩 Report</button>
+                        <button onclick="openReportModal(<?php echo $requested_id; ?>)" class="recipe-report-btn">🚩 Report</button>
                     <?php endif; ?>
                     
                     <?php if(isset($_SESSION['user_id'])): ?>
-                        <button id="favoriteBtn" onclick="toggleFavorite(<?php echo $requested_id; ?>)" style="margin-left: auto; background: <?php echo $is_favorited ? 'var(--primary)' : 'rgba(255,255,255,0.2)'; ?>; border: 2px solid <?php echo $is_favorited ? 'var(--primary)' : 'white'; ?>; color: white; padding: 8px 20px; border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 1rem; transition: 0.3s; display: flex; align-items: center; gap: 8px; backdrop-filter: blur(5px);">
-                            <span id="heartIcon" style="font-size: 1.2rem;"><?php echo $is_favorited ? '❤️' : '🤍'; ?></span> Save
+                        <button id="favoriteBtn" onclick="toggleFavorite(<?php echo $requested_id; ?>)" class="recipe-save-btn <?php echo $is_favorited ? 'saved' : 'unsaved'; ?>">
+                            <span class="recipe-icon"><?php echo $is_favorited ? '❤️' : '🤍'; ?></span> Save
                         </button>
                     <?php else: ?>
-                        <a href="login.php?redirect=<?php echo urlencode($_SERVER['REQUEST_URI']); ?>" style="margin-left: auto; background: rgba(255,255,255,0.2); border: 2px solid white; color: white; padding: 8px 20px; border-radius: 50px; text-decoration: none; display: flex; align-items: center; gap: 8px; backdrop-filter: blur(5px);">
-                            <span style="font-size: 1.2rem;">🤍</span> Login to Save
+                        <a href="login.php?redirect=<?php echo urlencode($_SERVER['REQUEST_URI']); ?>" class="recipe-save-link">
+                            <span class="recipe-icon">🤍</span> Login to Save
                         </a>
                     <?php endif; ?>
                 </div>
@@ -114,22 +105,22 @@ include 'header.php';
         </div>
     </header>
 
-    <main class="container" style="padding: 50px 20px;">
+    <main class="recipe-main-container container">
         
         <?php if ($is_author): ?>
-            <div style="background: var(--white); border: 1px solid var(--border); padding: 15px 20px; border-radius: 12px; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center;">
-                <div><strong style="color: var(--dark);">Author Controls</strong></div>
-                <div style="display: flex; gap: 10px;">
-                    <a href="edit_recipe.php?id=<?php echo $requested_id; ?>" class="btn-main" style="padding: 10px 20px;">✏️ Edit</a>
-                    <button onclick="deleteRecipe(<?php echo $requested_id; ?>, 'profile.php?view=recipes')" class="btn-main" style="padding: 10px 20px; background: #e74c3c;">🗑️ Delete</button>
+            <div class="recipe-author-controls">
+                <div><strong class="recipe-author-label">Author Controls</strong></div>
+                <div class="recipe-author-buttons">
+                    <a href="edit_recipe.php?id=<?php echo $requested_id; ?>" class="btn-main recipe-edit-btn">✏️ Edit</a>
+                    <button onclick="deleteRecipe(<?php echo $requested_id; ?>, 'profile.php?view=recipes')" class="btn-main recipe-delete-btn">🗑️ Delete</button>
                 </div>
             </div>
         <?php endif; ?>
 
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 50px;">
+        <div class="recipe-layout">
             
             <section>
-                <h3 style="color: var(--dark); font-size: 1.8rem; margin-bottom: 30px; border-bottom: 2px solid var(--border); padding-bottom: 10px;">Directions</h3>
+                <h3 class="recipe-directions">Directions</h3>
                 <div>
                     <?php foreach ($instructions_array as $index => $step): ?>
                         <div class="step-container">
@@ -139,10 +130,10 @@ include 'header.php';
                     <?php endforeach; ?>
                 </div>
 
-                <div style="margin-top: 60px; padding-top: 40px; border-top: 2px solid var(--border);">
-                    <h3 style="color: var(--dark); margin-bottom: 15px;">Rate this Recipe</h3>
+                <div class="recipe-rating-section">
+                    <h3>Rate this Recipe</h3>
                     <?php if(isset($_SESSION['user_id'])): ?>
-                        <p style="color: var(--text-muted); margin-bottom: 15px;">What did you think, <?php echo htmlspecialchars(ucfirst($_SESSION['user_name'])); ?>?</p>
+                        <p class="recipe-rating-prompt">What did you think, <?php echo htmlspecialchars(ucfirst($_SESSION['user_name'])); ?>?</p>
                         
                         <div class="rating-system">
                             <span class="star <?php echo $user_past_rating == 5 ? 'active' : ''; ?>" data-value="5" data-recipe-id="<?php echo $requested_id; ?>">★</span>
@@ -152,7 +143,7 @@ include 'header.php';
                             <span class="star <?php echo $user_past_rating == 1 ? 'active' : ''; ?>" data-value="1" data-recipe-id="<?php echo $requested_id; ?>">★</span>
                         </div>
                     <?php else: ?>
-                        <a href="login.php?redirect=<?php echo urlencode($_SERVER['REQUEST_URI']); ?>" style="color: var(--primary); font-weight: bold; text-decoration: none;">Log in to rate ➡️</a>
+                        <a href="login.php?redirect=<?php echo urlencode($_SERVER['REQUEST_URI']); ?>" class="recipe-login-to-rate">Log in to rate ➡️</a>
                     <?php endif; ?>
                 </div>
 
@@ -222,9 +213,11 @@ include 'header.php';
 
         </div>
     </main>
-    <div id="reportModal" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center; backdrop-filter: blur(5px);">
-        <div style="background: var(--white); padding: 30px; border-radius: 15px; width: 90%; max-width: 450px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid var(--border);">
-            <h3 style="color: var(--dark); margin-bottom: 15px;">🚩 Report this Recipe</h3>
+    <div id="reportModal" class="report-modal">
+        <div class="modal-content">
+            <h3 class="modal-header">🚩 Report this Recipe
+                <span class="close-btn" onclick="closeReportModal()">&times;</span>
+            </h3>
             <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">Please tell the author what needs to be fixed or why this recipe is incorrect.</p>
             
             <form onsubmit="submitCustomReport(event)">
@@ -238,5 +231,7 @@ include 'header.php';
             </form>
         </div>
     </div>
+
+    <script src="recipe-detail.js?v=5.0"></script>
 
 <?php include 'footer.php'; ?>

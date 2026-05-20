@@ -4,5 +4,6 @@
             </div>
     </footer>
     <script src="script.js?v=5.0"></script>
+    <script src="shared.js?v=5.0"></script>
 </body>
 </html>
