@@ -29,24 +29,24 @@ if ($reports_result && $reports_result->num_rows > 0) {
 include 'header.php'; 
 ?>
 
-<main class="container" style="padding: 120px 20px 80px; min-height: 80vh;">
-    <div class="form-box" style="max-width: 1000px; margin: 0 auto;">
+<main class="container admin-reports-container">
+    <div class="form-box admin-reports-form">
         
-        <div style="text-align: center; margin-bottom: 40px;">
-            <h1 style="color: var(--dark); font-size: 2.5rem;">🚨 Admin Reports</h1>
-            <p style="color: var(--text-muted);">Review community flags and moderate recipes.</p>
+        <div class="admin-reports-header">
+            <h1>🚨 Admin Reports</h1>
+            <p>Review community flags and moderate recipes.</p>
         </div>
 
         <?php if(count($reports) > 0): ?>
-            <div style="overflow-x: auto;">
-                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <div class="admin-table-wrapper">
+                <table class="admin-reports-table">
                     <thead>
-                        <tr style="background: var(--light); color: var(--dark); border-bottom: 2px solid var(--border);">
-                            <th style="padding: 15px;">Reported Recipe</th>
-                            <th style="padding: 15px;">Reason</th>
-                            <th style="padding: 15px;">Reported By</th>
-                            <th style="padding: 15px;">Date</th>
-                            <th style="padding: 15px; text-align: right;">Actions</th>
+                        <tr>
+                            <th>Reported Recipe</th>
+                            <th>Reason</th>
+                            <th>Reported By</th>
+                            <th>Date</th>
+                            <th class="admin-table-actions">Actions</th>
                         </tr>
                     </thead>
                     <tbody>

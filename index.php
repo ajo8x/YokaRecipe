@@ -36,7 +36,7 @@ if ($recent_result && $recent_result->num_rows > 0) {
 include 'header.php'; 
 ?>
 
-<section class="hero-slideshow" style="margin-top: 80px; position: relative; height: 550px; overflow: hidden; background: #000;">
+<section class="hero-slideshow">
     <?php if(count($slideshow_recipes) > 0): ?>
         <?php foreach ($slideshow_recipes as $index => $r): 
             $img = !empty($r['IMAGE_URL']) ? htmlspecialchars($r['IMAGE_URL']) : 'https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=1600';
@@ -45,13 +45,13 @@ include 'header.php';
             $preview_text = !empty($clean_instructions) ? substr(htmlspecialchars($clean_instructions), 0, 120) . '...' : 'Click to view full recipe details.';
         ?>
             <div class="hero-slide fade" style="display: <?php echo $index === 0 ? 'block' : 'none'; ?>; height: 100%;">
-                <div style="background-image: url('<?php echo $img; ?>') !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; height: 100%; position: relative;">
-                    <div style="background: linear-gradient(to right, rgba(0,0,0,0.8), transparent); position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center;">
-                        <div class="container" style="color: white; max-width: 600px;">
-                            <span style="background: var(--primary); padding: 5px 15px; border-radius: 50px; font-weight: bold; font-size: 0.8rem; text-transform: uppercase;">⭐ Top Rated #<?php echo $index + 1; ?></span>
-                            <h2 style="font-size: 3.5rem; margin: 15px 0; line-height: 1.1;"><?php echo htmlspecialchars($r['TITLE']); ?></h2>
-                            <p style="font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9;"><?php echo $preview_text; ?></p>
-                            <a href="recipe.php?id=<?php echo $r['RECIPE_ID']; ?>" class="btn-main" style="padding: 15px 35px; text-decoration: none;">View Recipe</a>
+                <div class="hero-slide-bg" style="background-image: url('<?php echo $img; ?>');">
+                    <div class="hero-slide-overlay">
+                        <div class="hero-slide-content">
+                            <span class="hero-slide-badge">⭐ Top Rated #<?php echo $index + 1; ?></span>
+                            <h2 class="hero-slide-title"><?php echo htmlspecialchars($r['TITLE']); ?></h2>
+                            <p class="hero-slide-description"><?php echo $preview_text; ?></p>
+                            <a href="recipe.php?id=<?php echo $r['RECIPE_ID']; ?>" class="btn-main btn-hero">View Recipe</a>
                         </div>
                     </div>
                 </div>

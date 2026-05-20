@@ -95,42 +95,31 @@ $existing_instructions = array_filter(array_map('trim', $existing_instructions))
 include 'header.php'; 
 ?>
 
-    <style>
-        .dynamic-input { width: 100%; padding: 12px 15px; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 10px; font-family: inherit; }
-        .add-btn-small { background: transparent; color: var(--primary); border: 2px dashed var(--primary); padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; transition: 0.2s; margin-bottom: 5px; }
-        .add-btn-small:hover { background: rgba(93,1,1,0.05); }
-        
-        .file-upload-wrapper { position: relative; width: 100%; height: 140px; border: 2px dashed var(--border); border-radius: 8px; background: var(--light); transition: 0.3s; text-align: center; display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer; }
-        .file-upload-wrapper:hover { border-color: var(--primary); background: rgba(93,1,1,0.02); }
-        .file-upload-input { position: absolute; left: 0; top: 0; height: 100%; width: 100%; opacity: 0; cursor: pointer; z-index: 10; }
-        .file-upload-label { color: var(--text-muted); font-weight: 600; pointer-events: none; }
-    </style>
-
-    <main class="container" style="padding: 120px 20px 80px; min-height: 80vh;">
-        <div class="form-box" style="max-width: 800px; margin: 0 auto;">
-            <div style="text-align: center; margin-bottom: 40px;">
-                <h1 style="color: var(--dark); font-size: 2.5rem;">Edit Recipe</h1>
-                <p style="color: var(--text-muted);"><a href="recipe.php?id=<?php echo $recipe_id; ?>" style="color: var(--primary); text-decoration: none;">&larr; Back to Recipe</a></p>
+    <main class="container edit-recipe-container">
+        <div class="form-box edit-recipe-form">
+            <div class="edit-recipe-header">
+                <h1>Edit Recipe</h1>
+                <p><a href="recipe.php?id=<?php echo $recipe_id; ?>" class="back-link">&larr; Back to Recipe</a></p>
             </div>
 
             <?php if (!empty($error_message)): ?>
-                <div style="background: #ff7675; color: white; padding: 15px; border-radius: 8px; margin-bottom: 25px;">❌ <?php echo $error_message; ?></div>
+                <div class="error-message edit-message">❌ <?php echo $error_message; ?></div>
             <?php endif; ?>
 
             <?php if (!empty($success_message)): ?>
-                <div style="background: #00b894; color: white; padding: 15px; border-radius: 8px; margin-bottom: 25px;">✅ <?php echo $success_message; ?></div>
+                <div class="success-message edit-message">✅ <?php echo $success_message; ?></div>
             <?php endif; ?>
 
             <form action="edit_recipe.php?id=<?php echo $recipe_id; ?>" method="POST" enctype="multipart/form-data">
                 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+                <div class="form-row-grid">
                     <div>
-                        <label style="display: block; font-weight: 600; margin-bottom: 8px;">Recipe Title *</label>
+                        <label class="form-label">Recipe Title *</label>
                         <input type="text" name="title" value="<?php echo htmlspecialchars($current_recipe['TITLE']); ?>" required class="dynamic-input">
                     </div>
                     <div>
-                        <label style="display: block; font-weight: 600; margin-bottom: 8px;">Food Type *</label>
-                        <select name="category" required class="dynamic-input" style="background: var(--light);">
+                        <label class="form-label">Food Type *</label>
+                        <select name="category" required class="dynamic-input">
                             <option value="breakfast" <?php if($current_recipe['CATEGORY'] == 'breakfast') echo 'selected'; ?>>Breakfast</option>
                             <option value="main_course" <?php if($current_recipe['CATEGORY'] == 'main_course') echo 'selected'; ?>>Main Course</option>
                             <option value="vegan" <?php if($current_recipe['CATEGORY'] == 'vegan') echo 'selected'; ?>>Vegan</option>
@@ -139,10 +128,10 @@ include 'header.php';
                     </div>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
+                <div class="form-row-grid">
                     <div>
-                        <label style="display: block; font-weight: 600; margin-bottom: 8px;">Cuisine Region *</label>
-                        <select name="country" required class="dynamic-input" style="background: var(--light);">
+                        <label class="form-label">Cuisine Region *</label>
+                        <select name="country" required class="dynamic-input">
                             <option value="global" <?php if($current_recipe['COUNTRY'] == 'global') echo 'selected'; ?>>Global</option>
                             <option value="iraq" <?php if($current_recipe['COUNTRY'] == 'iraq') echo 'selected'; ?>>Iraqi 🇮🇶</option>
                             <option value="turkey" <?php if($current_recipe['COUNTRY'] == 'turkey') echo 'selected'; ?>>Turkish 🇹🇷</option>
@@ -150,24 +139,24 @@ include 'header.php';
                         </select>
                     </div>
                     <div>
-                        <label style="display: block; font-weight: 600; margin-bottom: 8px;">Prep Time (Mins)</label>
+                        <label class="form-label">Prep Time (Mins)</label>
                         <input type="number" name="prep_time" value="<?php echo (int)$current_recipe['PREP_TIME']; ?>" class="dynamic-input">
                     </div>
                 </div>
 
-                <div style="margin-bottom: 35px;">
-                    <label style="display: block; font-weight: 600; margin-bottom: 8px;">Update Recipe Photo</label>
+                <div class="form-section">
+                    <label class="form-label">Update Recipe Photo</label>
                     <div class="file-upload-wrapper" <?php if(!empty($current_recipe['IMAGE_URL'])) echo 'style="background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url(\''.htmlspecialchars($current_recipe['IMAGE_URL']).'\') center/cover;"'; ?>>
                         <input type="file" name="recipe_photo" id="recipe_photo" accept="image/*" class="file-upload-input">
                         <label for="recipe_photo" class="file-upload-label">
-                            <span style="font-size: 2.5rem; margin-bottom: 5px; display: block;">📸</span>
+                            <span class="file-upload-icon">📸</span>
                             <span id="file-name-display">Upload new image (Leave blank to keep current)</span>
                         </label>
                     </div>
                 </div>
 
-                <div style="margin-bottom: 30px;">
-                    <label style="display: block; font-weight: 600; margin-bottom: 8px;">Ingredients *</label>
+                <div class="form-section">
+                    <label class="form-label">Ingredients *</label>
                     <div id="ingredients-wrapper">
                         <?php foreach($existing_ingredients as $ing): ?>
                             <input type="text" name="ingredients[]" value="<?php echo htmlspecialchars($ing); ?>" required class="dynamic-input">

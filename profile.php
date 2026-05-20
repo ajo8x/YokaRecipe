@@ -62,85 +62,22 @@ $photo = !empty($current_user['PROFILE_PHOTO']) ? htmlspecialchars($current_user
 include 'header.php'; 
 ?>
 
-<style>
-    .profile-header {
-        background: var(--white);
-        padding: 40px;
-        border-radius: 15px;
-        box-shadow: 0 10px 30px var(--shadow);
-        border: 1px solid var(--border);
-        text-align: center;
-        margin-bottom: 40px;
-        margin-top: 100px;
-    }
-    .profile-avatar {
-        width: 150px;
-        height: 150px;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 4px solid var(--primary);
-        margin: 0 auto 20px;
-        box-shadow: 0 5px 15px rgba(93, 1, 1, 0.2);
-    }
-    .profile-nav {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px;
-        margin-bottom: 40px;
-        border-bottom: 2px solid var(--border);
-        padding-bottom: 20px;
-    }
-    .profile-tab {
-        padding: 10px 25px;
-        font-weight: 600;
-        color: var(--text-muted);
-        text-decoration: none;
-        border-radius: 8px;
-        transition: 0.3s;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-    }
-    .profile-tab:hover {
-        background: var(--light);
-        color: var(--primary);
-    }
-    .profile-tab.active {
-        background: var(--primary);
-        color: white;
-        box-shadow: 0 4px 15px rgba(93, 1, 1, 0.3);
-    }
-    .dual-tags {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 10px;
-    }
-    .notification-badge {
-        background: #e74c3c;
-        color: white;
-        font-size: 0.75rem;
-        padding: 2px 8px;
-        border-radius: 50px;
-        font-weight: bold;
-    }
-</style>
 
-    <main class="container" style="min-height: 80vh;">
+    <main class="container profile-page-container">
 
         <div class="profile-header">
             <img src="<?php echo $photo; ?>" alt="Profile Photo" class="profile-avatar">
-            <h1 style="color: var(--dark); margin-bottom: 5px;"><?php echo $name; ?></h1>
-            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">@<?php echo explode('@', $email)[0]; ?> • Chef Level: Master</p>
+            <h1 class="profile-name"><?php echo $name; ?></h1>
+            <p class="profile-username">@<?php echo explode('@', $email)[0]; ?> • Chef Level: Master</p>
             
-            <div style="display: flex; justify-content: center; gap: 30px; border-top: 1px solid var(--border); padding-top: 20px; max-width: 400px; margin: 0 auto;">
-                <div>
-                    <strong style="display: block; font-size: 1.5rem; color: var(--primary);"><?php echo count($my_recipes); ?></strong>
-                    <span style="color: var(--text-muted); font-size: 0.9rem;">Recipes</span>
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <strong class="profile-stat-value"><?php echo count($my_recipes); ?></strong>
+                    <span class="profile-stat-label">Recipes</span>
                 </div>
-                <div>
-                    <strong style="display: block; font-size: 1.5rem; color: var(--primary);"><?php echo count($favorite_recipes); ?></strong>
-                    <span style="color: var(--text-muted); font-size: 0.9rem;">Favorites</span>
+                <div class="profile-stat">
+                    <strong class="profile-stat-value"><?php echo count($favorite_recipes); ?></strong>
+                    <span class="profile-stat-label">Favorites</span>
                 </div>
             </div>
         </div>
@@ -179,18 +116,20 @@ include 'header.php';
                                     </div>
                                     <h3><?php echo htmlspecialchars($recipe['TITLE']); ?></h3>
                                     
-                                    <div class="recipe-footer" style="margin-top: 15px; display: flex; align-items: center; gap: 15px;">
-                                        <a href="edit_recipe.php?id=<?php echo $recipe['RECIPE_ID']; ?>" style="color: #f39c12; text-decoration: none; font-weight: bold;">✏️ Edit</a>
-                                        <a href="javascript:void(0);" onclick="deleteRecipe(<?php echo $recipe['RECIPE_ID']; ?>)" style="color: #e74c3c; text-decoration: none; font-weight: bold;">🗑️ Delete</a>
-                                        <a href="recipe.php?id=<?php echo $recipe['RECIPE_ID']; ?>" class="btn-view" style="margin-left: auto;">View ➡️</a>
+                                    <div class="recipe-footer recipe-footer-profile" style="display: flex; align-items: center; gap: 15px;">
+                                        <div class="profile-actions">
+                                            <a href="edit_recipe.php?id=<?php echo $recipe['RECIPE_ID']; ?>" class="profile-action-link action-edit">✏️ Edit</a>
+                                            <a href="javascript:void(0);" onclick="deleteRecipe(<?php echo $recipe['RECIPE_ID']; ?>)" class="profile-action-link action-delete">🗑️ Delete</a>
+                                            <a href="recipe.php?id=<?php echo $recipe['RECIPE_ID']; ?>" class="btn-view">View ➡️</a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <div style="grid-column: 1 / -1; text-align: center; padding: 60px; background: var(--white); border-radius: 15px; border: 1px dashed var(--border);">
-                            <h3 style="color: var(--dark); margin-bottom: 10px;">You haven't published any recipes yet!</h3>
-                            <p style="color: var(--text-muted); margin-bottom: 20px;">Share your culinary masterpieces with the world.</p>
+                        <div class="profile-empty-state">
+                            <h3>You haven't published any recipes yet!</h3>
+                            <p>Share your culinary masterpieces with the world.</p>
                             <a href="add_recipe.php" class="btn-main">➕ Add Your First Recipe</a>
                         </div>
                     <?php endif; ?>
@@ -216,17 +155,17 @@ include 'header.php';
                                         <?php endif; ?>
                                     </div>
                                     <h3><?php echo htmlspecialchars($recipe['TITLE']); ?></h3>
-                                    <div class="recipe-footer" style="margin-top: 15px;">
-                                        <span style="color: var(--primary);">❤️ Saved</span>
+                                    <div class="recipe-footer recipe-footer-profile">
+                                        <span class="favorite-badge">❤️ Saved</span>
                                         <a href="recipe.php?id=<?php echo $recipe['RECIPE_ID']; ?>" class="btn-view">View ➡️</a>
                                     </div>
                                 </div>
                             </div>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <div style="grid-column: 1 / -1; text-align: center; padding: 60px; background: var(--white); border-radius: 15px; border: 1px dashed var(--border);">
-                            <h3 style="color: var(--dark); margin-bottom: 10px;">Your favorites list is empty.</h3>
-                            <p style="color: var(--text-muted); margin-bottom: 20px;">Explore recipes and click the heart icon to save them here!</p>
+                        <div class="profile-empty-state">
+                            <h3>Your favorites list is empty.</h3>
+                            <p>Explore recipes and click the heart icon to save them here!</p>
                             <a href="category.php" class="btn-main">🔍 Explore Recipes</a>
                         </div>
                     <?php endif; ?>
@@ -235,37 +174,37 @@ include 'header.php';
             <?php 
             elseif ($view == 'reports'): 
             ?>
-                <div class="form-box" style="margin: 0 auto;">
-                    <h2 style="color: var(--dark); margin-bottom: 25px; border-bottom: 2px solid var(--border); padding-bottom: 10px;">Community Reports</h2>
+                <div class="form-box profile-reports-container">
+                    <h2 class="reports-title">Community Reports</h2>
                     
                     <?php if(count($my_reports) > 0): ?>
                         <div style="overflow-x: auto;">
-                            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                            <table class="reports-table">
                                 <thead>
-                                    <tr style="background: var(--light); color: var(--dark); border-bottom: 2px solid var(--border);">
-                                        <th style="padding: 15px;">Your Recipe</th>
-                                        <th style="padding: 15px;">User Feedback</th>
-                                        <th style="padding: 15px;">Date</th>
-                                        <th style="padding: 15px; text-align: right;">Actions</th>
+                                    <tr>
+                                        <th>Your Recipe</th>
+                                        <th>User Feedback</th>
+                                        <th>Date</th>
+                                        <th class="report-actions-cell">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php foreach($my_reports as $report): ?>
-                                        <tr style="border-bottom: 1px solid var(--border);">
-                                            <td style="padding: 15px;">
-                                                <a href="recipe.php?id=<?php echo $report['RECIPE_ID']; ?>" style="color: var(--primary); font-weight: bold; text-decoration: none;">
+                                        <tr>
+                                            <td>
+                                                <a href="recipe.php?id=<?php echo $report['RECIPE_ID']; ?>" class="report-title-link">
                                                     <?php echo htmlspecialchars($report['TITLE']); ?>
                                                 </a>
                                             </td>
-                                            <td style="padding: 15px; color: #e74c3c; font-weight: 500;">
+                                            <td class="report-reason">
                                                 "<?php echo htmlspecialchars($report['REPORT_REASON']); ?>"
                                             </td>
-                                            <td style="padding: 15px; color: var(--text-muted); font-size: 0.9rem;">
+                                            <td class="report-date">
                                                 <?php echo date("M j, Y", strtotime($report['CREATED_AT'])); ?>
                                             </td>
-                                            <td style="padding: 15px; text-align: right;">
-                                                <a href="edit_recipe.php?id=<?php echo $report['RECIPE_ID']; ?>" style="background: var(--light); color: var(--dark); text-decoration: none; border: 1px solid var(--border); padding: 8px 12px; border-radius: 6px; margin-right: 5px;">✏️ Fix Recipe</a>
-                                                <button onclick="dismissReport(<?php echo $report['REPORT_ID']; ?>)" style="background: #e74c3c; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer;">Acknowledge</button>
+                                            <td class="report-actions-cell">
+                                                <a href="edit_recipe.php?id=<?php echo $report['RECIPE_ID']; ?>" class="btn-fix-recipe">✏️ Fix Recipe</a>
+                                                <button onclick="dismissReport(<?php echo $report['REPORT_ID']; ?>)" class="btn-acknowledge">Acknowledge</button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
@@ -273,9 +212,9 @@ include 'header.php';
                             </table>
                         </div>
                     <?php else: ?>
-                        <div style="text-align: center; padding: 40px; background: #e8f8f5; border-radius: 12px; border: 1px dashed #00b894;">
-                            <h3 style="color: #00b894; margin-bottom: 5px;">🎉 All Clear!</h3>
-                            <p style="color: var(--text-muted);">None of your recipes have active reports.</p>
+                        <div class="reports-empty-state">
+                            <h3>🎉 All Clear!</h3>
+                            <p>None of your recipes have active reports.</p>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -317,5 +256,7 @@ include 'header.php';
         </div>
 
     </main>
+
+    <script src="profile.js?v=5.0"></script>
 
 <?php include 'footer.php'; ?>

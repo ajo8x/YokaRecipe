@@ -52,49 +52,49 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 include 'header.php'; 
 ?>
 
-    <main class="container" style="min-height: 80vh; display: flex; align-items: center; justify-content: center; padding: 120px 20px 80px;">
-        <div class="form-box" style="width: 100%; max-width: 500px; text-align: center;">
-            <h1 style="color: var(--dark); margin-bottom: 10px; font-size: 2rem;">Join YoKaRecipe</h1>
-            <p style="color: var(--text-muted); margin-bottom: 30px;">Create an account to share and discover amazing recipes.</p>
+    <main class="auth-page-container">
+        <div class="form-box auth-form-wrapper-500">
+            <h1 class="auth-form-title">Join YoKaRecipe</h1>
+            <p class="auth-form-description">Create an account to share and discover amazing recipes.</p>
 
             <?php if (!empty($error_message)): ?>
-                <div style="background: #ff7675; color: white; padding: 10px; border-radius: 8px; margin-bottom: 20px;">
+                <div class="error-message">
                     <?php echo $error_message; ?>
                 </div>
             <?php endif; ?>
 
             <?php if (!empty($success_message)): ?>
-                <div style="background: #00b894; color: white; padding: 10px; border-radius: 8px; margin-bottom: 20px;">
+                <div class="success-message">
                     <?php echo $success_message; ?>
                 </div>
             <?php endif; ?>
 
-            <form action="register.php" method="POST" style="text-align: left;">
-                <div style="margin-bottom: 20px;">
-                    <label style="display: block; color: var(--dark); font-weight: 600; margin-bottom: 8px;">Full Name</label>
-                    <input type="text" name="full_name" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border);">
+            <form action="register.php" method="POST" class="auth-form">
+                <div class="auth-field-wrapper">
+                    <label class="auth-field-label">Full Name</label>
+                    <input type="text" name="full_name" required class="auth-field-input">
                 </div>
 
-                <div style="margin-bottom: 20px;">
-                    <label style="display: block; color: var(--dark); font-weight: 600; margin-bottom: 8px;">Email Address</label>
-                    <input type="email" name="email" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border);">
+                <div class="auth-field-wrapper">
+                    <label class="auth-field-label">Email Address</label>
+                    <input type="email" name="email" required class="auth-field-input">
                 </div>
 
-                <div style="margin-bottom: 20px;">
-                    <label style="display: block; color: var(--dark); font-weight: 600; margin-bottom: 8px;">Password</label>
-                    <input type="password" name="password" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border);">
+                <div class="auth-field-wrapper">
+                    <label class="auth-field-label">Password</label>
+                    <input type="password" name="password" required class="auth-field-input">
                 </div>
 
-                <div style="margin-bottom: 30px;">
-                    <label style="display: block; color: var(--dark); font-weight: 600; margin-bottom: 8px;">Confirm Password</label>
-                    <input type="password" name="confirm_password" required style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border);">
+                <div class="auth-field-wrapper">
+                    <label class="auth-field-label">Confirm Password</label>
+                    <input type="password" name="confirm_password" required class="auth-field-input">
                 </div>
 
-                <button type="submit" class="btn-main" style="width: 100%; padding: 15px;">Create Account</button>
+                <button type="submit" class="btn-main btn-full-width">Create Account</button>
             </form>
             
-            <div style="margin-top: 25px; border-top: 1px solid var(--border); padding-top: 20px;">
-                <p style="color: var(--text-muted); font-size: 0.95rem;">Already have an account? <a href="login.php" style="color: var(--primary); font-weight: bold; text-decoration: none;">Log in here</a>.</p>
+            <div class="auth-form-footer">
+                <p class="auth-form-link">Already have an account? <a href="login.php" class="auth-link">Log in here</a>.</p>
             </div>
         </div>
     </main>
